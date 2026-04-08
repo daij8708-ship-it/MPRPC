@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package fixbug;
+//定义下面的选项，表示生成service服务类和rpc方法描述，默认不生成
+option cc_generic_services=true;
+
+
+
+
+message ResultCode
+{
+    int32 errcode = 1;
+    bytes errmsg = 2;
+}
+
+//定义登陆消息类型
+message GetFriendsListRequest
+{
+    uint32 userid=1;
+}
+
+//定义登陆消息响应类型
+message GetFriendsListResponse
+{
+    ResultCode result=1;
+    repeated bytes friends=2;
+}
+
+
+
+service FriendServiceRpc
+{
+    rpc GetFriendsList(GetFriendsListRequest) returns(GetFriendsListResponse);
+}
